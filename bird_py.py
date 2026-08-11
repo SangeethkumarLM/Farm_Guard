@@ -6,7 +6,7 @@ import time
 
 import cv2
 import numpy as np
-from ultralytics import YOLO
+from ultralytics import YOLO # model from YOLO
 
 # Define and parse user input arguments
 
@@ -29,7 +29,7 @@ args = parser.parse_args()
 
 # Parse user inputs
 #model_path = args.model
-model_path = r"C:\Users\coder\Desktop\bird_detection\my_model\my_model.pt"
+model_path = r"path"
 #img_source = args.source
 img_source = "usb1"
 min_thresh = args.thresh
@@ -46,7 +46,7 @@ model = YOLO(model_path, task='detect')
 labels = model.names
 
 # Parse input to determine if image source is a file, folder, video, or USB camera
-img_ext_list = ['.jpg','.JPG','.jpeg','.JPEG','.png','.PNG','.bmp','.BMP']
+img_ext_list = ['.jpg','.JPG','.jpeg','.JPEG','.png','.PNG','.bmp','.BMP'] #image formats
 vid_ext_list = ['.avi','.mov','.mp4','.mkv','.wmv']
 
 if os.path.isdir(img_source):
@@ -62,10 +62,10 @@ elif os.path.isfile(img_source):
         sys.exit(0)
 elif 'usb' in img_source:
     source_type = 'usb'
-    usb_idx = int(img_source[3:])
+    usb_idx = int(img_source[8:])
 elif 'picamera' in img_source:
-    source_type = 'picamera'
-    picam_idx = int(img_source[8:])
+    source_type = 'raspi-camera'
+    picam_idx = int(img_source[16:])
 else:
     print(f'Input {img_source} is invalid. Please try again.')
     sys.exit(0)
@@ -87,7 +87,7 @@ if record:
     
     # Set up recording
     record_name = 'demo1.avi'
-    record_fps = 30
+    record_fps = 50
     recorder = cv2.VideoWriter(record_name, cv2.VideoWriter_fourcc(*'MJPG'), record_fps, (resW,resH))
 
 # Load or initialize image source
